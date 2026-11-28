@@ -6,11 +6,11 @@ $ff_station_info_form = <<<EOT
 	<form id="stationset" name="stationset" class="ff-stationset" aria-label="Station info">
 		<div class="ff-stationset-field">
 			<label for="callsign" class="ff-stationset-label">Station</label>
-			<input type="text" id="callsign" name="callsign" size="8" class="form-control form-control-sm ff-mono" autocomplete="off" readonly>
+			<input type="text" id="callsign" name="callsign" size="8" class="form-control form-control-sm ff-mono" autocomplete="off" spellcheck="false" readonly>
 		</div>
 		<div class="ff-stationset-field" id="set-operator">
 			<label for="operator" class="ff-stationset-label">Operator</label>
-			<input type="text" id="operator" name="operator" size="8" class="form-control form-control-sm ff-mono" autocomplete="off" onkeyup="this.value = this.value.toUpperCase();" >
+			<input type="text" id="operator" name="operator" size="8" class="form-control form-control-sm ff-mono" autocomplete="off" spellcheck="false" onkeyup="this.value = this.value.toUpperCase();" >
 		</div>
 		<div class="ff-stationset-field">
 			<label for="band" class="ff-stationset-label">Band</label>

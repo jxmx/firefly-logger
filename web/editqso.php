@@ -50,7 +50,7 @@ try {
 						<div class="col-md-6">
 							<label for="{$key}" class="form-label fw-bold">{$key}</label>
 							<input id="{$key}" name="{$key}" type="text" class="form-control"
-								autocomplete="off" value="{$val}">
+								autocomplete="off" spellcheck="false" value="{$val}">
 						</div>
 					EOT;
 				}
