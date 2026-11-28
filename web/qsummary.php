@@ -11,7 +11,7 @@ $ff_header_content = <<<EOT
 include("header.php");
 ?>
 <main>
-	<div class="container-md mt-5 shadow rounded-3">
+	<div class="container-md ff-panel ff-panel-body">
 		<div class="row">
 				<form id="dupe" name="dupe" method="POST" action="exports/qsummary.php">
 					<table class="table table-borderless">
@@ -33,7 +33,7 @@ include("header.php");
 								<b>Field Day Type</b>
 							</td>
 							<td class="align-top">
-								<select size=1 name="dupecontest" id="dupecontest" class="form-control">
+								<select name="dupecontest" id="dupecontest" class="form-select">
 									<option value="ARRL-FD" selected>ARRL Field Day</option>
 									<option value="WFD">Winter Field Day</option>
 								</select>
@@ -41,7 +41,7 @@ include("header.php");
 						</tr>
 						<tr>
 						<td colspan="2">
-							<button type="submit" class="btn btn-primary btn-sm">Generate Summary Sheet</button>
+							<button type="submit" class="btn btn-primary">Generate Summary Sheet</button>
 						</td>
 						</tr>
 						</tbody>

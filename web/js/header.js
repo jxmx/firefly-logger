@@ -1,28 +1,22 @@
-window.addEventListener("load", async function(){
-    // Restore saved theme on load
-    const saved = localStorage.getItem("theme");
-    if (saved) {
-        document.documentElement.setAttribute("data-theme", saved);
-        document.documentElement.setAttribute("data-bs-theme", saved);
+// Wires the header appearance menu to the theme manager in js/theme.js.
+document.addEventListener("DOMContentLoaded", function () {
+    const buttons = document.querySelectorAll("[data-theme-choice]");
+
+    function markActive() {
+        const current = window.fireflyTheme.get();
+        buttons.forEach((btn) => {
+            const active = btn.dataset.themeChoice === current;
+            btn.classList.toggle("active", active);
+            btn.setAttribute("aria-pressed", active ? "true" : "false");
+        });
     }
 
-    document.getElementById("theme-light").addEventListener("click", () => {
-        document.documentElement.setAttribute("data-theme", "light");
-        document.documentElement.setAttribute("data-bs-theme", "light");
-        localStorage.setItem("theme", "light");
-        reloadIFrames();
+    buttons.forEach((btn) => {
+        btn.addEventListener("click", () => {
+            window.fireflyTheme.set(btn.dataset.themeChoice);
+            markActive();
+        });
     });
 
-    document.getElementById("theme-dark").addEventListener("click", () => {
-        document.documentElement.setAttribute("data-theme", "dark");
-        document.documentElement.setAttribute("data-bs-theme", "dark");
-        localStorage.setItem("theme", "dark");
-        reloadIFrames();
-    });
+    markActive();
 });
-
-function reloadIFrames(){
-    document.querySelectorAll('iframe').forEach(iframe => {
-    iframe.src = iframe.src;
-    });
-}

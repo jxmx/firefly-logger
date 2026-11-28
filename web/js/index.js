@@ -544,7 +544,7 @@ function saveStationData() {
 	setCookie("mode", document.getElementById("mode").value, 30);
 	stationcookieexists = true;
     setTimeout(() =>
-		$("#stationset").find(".form-control").removeClass("is-valid is-invalid")
+		$("#stationset").find(".form-control, .form-select").removeClass("is-valid is-invalid")
 		, 3000);
 };
 

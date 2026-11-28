@@ -24,8 +24,8 @@ try{
 
 			if( $hidebuttons != "y" ){
 				print "<td class=\"align-middle\">\n";
-				print "<div cass=\"btn-group\" role=\"group\">\n";
-				printf("<button type=\"button\" class=\"btn btn-primary btn-sm\" onclick=\"editQSO('%s')\" tabindex=\"-1\">Edit</button>\n",
+				print "<div class=\"btn-group\" role=\"group\">\n";
+				printf("<button type=\"button\" class=\"btn btn-secondary btn-sm\" onclick=\"editQSO('%s')\" tabindex=\"-1\">Edit</button>\n",
 					$row["qkey"]);
 				printf("<button type=\"button\" class=\"btn btn-danger btn-sm\" onclick=\"delQSO('%s','%s')\" tabindex=\"-1\">Del</button>\n",
 				$row["qkey"], $row["callsign"]);

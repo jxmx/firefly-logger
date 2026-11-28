@@ -25,7 +25,7 @@ EOT;
 include("header.php");
 ?>
 <main>
-    <div class="container qso-entry-container shadow rounded-3 p-4 my-3">
+    <div class="container ff-panel ff-panel-body-lg">
 
         <form id="editqso" name="editqso" class="row g-3">
 <?php

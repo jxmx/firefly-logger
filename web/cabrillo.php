@@ -16,8 +16,8 @@ EOT;
 include("header.php");
 ?>
 <main>
-	<div class="container-md mt-5 shadow rounded-3">
-		<div class="row p-5">
+	<div class="container-md ff-panel">
+		<div class="row p-4">
 			<form id="cabrillo" name="cabrillo" method="POST" action="exports/cabrillo.php">
 				<div class="container-fluid">
 
@@ -168,7 +168,7 @@ include("header.php");
 					<!-- Submit -->
 					<div class="row">
 						<div class="col-md-12">
-							<button type="submit" class="btn btn-primary btn-sm">
+							<button type="submit" class="btn btn-primary">
 								Generate Cabrillo File
 							</button>
 						</div>

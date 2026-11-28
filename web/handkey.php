@@ -17,15 +17,15 @@ EOT;
 include("header.php");
 ?>
 <main data-logclock-mode="manual">
-<div class="container-md qso-entry-container shadow rounded-3">
-		<div class="row mt-3 justify-content-center">
+<div class="container-md ff-panel qso-entry-container">
+		<div class="row justify-content-center">
 			<div class="col-12 col-lg-10">
 				<form id="log" name="log" class="needs-validation w-100" novalidate>
 
-					<div class="row mt-2 g-3 align-items-top justify-content-center">
+					<div class="row g-3 align-items-top justify-content-center">
 
 						<!-- Date/Time -->
-						<div class="col-12 col-md-3">
+						<div class="col-12 col-md-auto">
 							<label for="logclock" class="form-label px-2">Date/Time</label>
 							<input type="text"
 								id="logclock"
@@ -36,7 +36,7 @@ include("header.php");
 						</div>
 
 						<!-- Callsign -->
-						<div class="col-12 col-md-2">
+						<div class="col-12 col-md">
 							<label for="call" class="form-label px-2">Callsign</label>
 							<input type="text"
 								id="call"
@@ -47,7 +47,7 @@ include("header.php");
 						</div>
 
 						<!-- Class -->
-						<div class="col-12 col-md-2">
+						<div class="col-12 col-md">
 							<label for="opclass" class="form-label px-2">Class</label>
 							<input type="text"
 								id="opclass"
@@ -58,7 +58,7 @@ include("header.php");
 						</div>
 
 						<!-- Section -->
-						<div class="col-12 col-md-2">
+						<div class="col-12 col-md">
 							<label for="section" class="form-label px-2">Section</label>
 							<div id="arrl-sections" class="position-relative">
 								<input type="text"
@@ -71,7 +71,7 @@ include("header.php");
 						</div>
 
 						<!-- Log Button -->
-						<div class="col-6 col-md-1 d-grid">
+						<div class="col-6 col-md-auto d-grid">
 							<label class="form-label opacity-0">Log</label>
 							<button type="submit"
 									id="logsubmit"
@@ -83,7 +83,7 @@ include("header.php");
 						</div>
 
 						<!-- Clear Button -->
-						<div class="col-6 col-md-1 d-grid">
+						<div class="col-6 col-md-auto d-grid">
 							<label class="form-label opacity-0">Clear</label>
 							<button type="button"
 									id="logclear"
@@ -108,7 +108,7 @@ include("header.php");
 		</div>
 		<div class="row">
 			<div id="statusarea"
-				class="alert d-flex align-items-center fade show opacity-0 m-3"
+				class="alert d-flex align-items-center gap-2 fade show opacity-0 mx-3 mt-3 mb-0"
 				role="alert"></div>
 		</div>
 	</div>

@@ -11,14 +11,17 @@ async function getConfig(){
     let response = await fetch(url, { cache : "no-store" } );
     if(response.ok){
         config = await response.json();
-		document.getElementById("stationCall").value = config.stationCall;
-    	document.getElementById("fdType").value = config.fdType;
-
-    	if( String(config.multiOp) === "false"){
-        	document.getElementById("multiOp").checked = false;
-    	} else {
-        	document.getElementById("multiOp").checked = true;
-    	}
+        if (config.stationCall !== undefined) {
+            document.getElementById("stationCall").value = config.stationCall;
+        }
+        if (config.fdType !== undefined) {
+            document.getElementById("fdType").value = config.fdType;
+        }
+        if (config.multiOp !== undefined) {
+            // Handle both boolean true/false and string "true"/"false"
+            document.getElementById("multiOp").checked =
+                (config.multiOp === true || config.multiOp === "true");
+        }
         return true;
     }
     console.log(`getConfig() error status ${response.status} ${response.statusText}`);
@@ -38,5 +41,5 @@ function clearBrowserConfig(){
     	document.cookie = cElements[i] + "=" + null + ";" + expires + "; SameSite=Lax;";
 	}
 	alert("The local browser configuration for this logger has been deleted. You will be returned to the main page.");
-	window.location.replace("index.html");
+	window.location.replace("index.php");
 }

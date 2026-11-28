@@ -11,14 +11,14 @@ $ff_header_content = <<<EOT
 include("header.php");
 ?>
 <main>
-	<div class="container-md mt-5 shadow rounded-3">
+	<div class="container-md ff-panel ff-panel-body">
 		<div class="row p-3">
 				<form id="CSV" name="CSV" method="POST" action="exports/csv.php">
 					<table class="table table-borderless">
 						<tbody>
 						<tr>
 						<td colspan="2">
-							<button type="submit" class="btn btn-primary btn-sm">Generate CSV File</button>
+							<button type="submit" class="btn btn-primary">Generate CSV File</button>
 						</td>
 						</tr>
 						</tbody>
