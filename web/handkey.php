@@ -32,7 +32,7 @@ include("header.php");
 								name="logclock"
 								class="form-control"
 								tabindex="-1"
-								autocomplete="off">
+								autocomplete="off" spellcheck="false">
 						</div>
 
 						<!-- Callsign -->
@@ -42,7 +42,7 @@ include("header.php");
 								id="call"
 								name="call"
 								class="form-control"
-								autocomplete="off"
+								autocomplete="off" spellcheck="false"
 								onkeyup="this.value = this.value.toUpperCase();">
 						</div>
 
@@ -53,7 +53,7 @@ include("header.php");
 								id="opclass"
 								name="opclass"
 								class="form-control"
-								autocomplete="off"
+								autocomplete="off" spellcheck="false"
 								onkeyup="this.value = this.value.toUpperCase();">
 						</div>
 
@@ -65,7 +65,7 @@ include("header.php");
 									id="section"
 									name="section"
 									class="form-control"
-									autocomplete="off">
+									autocomplete="off" spellcheck="false">
 								<div id="section-hint" class="hint-overlay"></div>
 							</div>
 						</div>
