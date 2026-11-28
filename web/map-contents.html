@@ -1,12 +1,16 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" data-pw-product="firefly">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Firefly Field Day Logger — ARRL Section Map</title>
+<script src="js/theme.js"></script>
 <link href="css/bootstrap.min.css" rel="stylesheet">
+<link href="css/pw-tokens.css" rel="stylesheet">
+<link href="css/pw-fonts.css" rel="stylesheet">
+<link href="css/pw-bootstrap.css" rel="stylesheet">
 <link href="css/map.css" rel="stylesheet">
-<link rel="icon" href="img/Firefly_Logo_FavIco_96sq.png">
+<link rel="icon" type="image/svg+xml" href="img/firefly-icon.svg">
 </head>
 <body>
 <div class="layout">
@@ -379,11 +383,7 @@ document.querySelectorAll('.sp').forEach(el => {
 */
 
 // ── Init ──
-const saved = localStorage.getItem("theme");
-if (saved) {
-  document.documentElement.setAttribute("data-theme", saved);
-  document.documentElement.setAttribute("data-bs-theme", saved);
-}
+// Theme is applied by js/theme.js
 buildSidebar();
 window.FieldDayMap.loadFromAPI(API_URI);
 window.FieldDayMap.startPolling(API_URI, 5000);

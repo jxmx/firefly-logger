@@ -8,10 +8,14 @@ $ff_header_content = <<<EOT
 	<h2>Config Manager</h2>
 	EOT;
 
+$ff_additional_scripts = <<<EOT
+	<script src="js/configmgr.js"></script>
+EOT;
+
 include("header.php");
 ?>
 <main>
-	<div class="container-md mt-5 shadow rounded-3">
+	<div class="container-md ff-panel ff-panel-body">
 		<div class="row">
 				<form id="cabrillo" name="cabrillo" method="POST" action="api/configmgr.php">
 					<table class="table table-borderless">
@@ -32,7 +36,7 @@ include("header.php");
 								<b>Field Day Type</b>
 							</td>
 							<td class="align-middle">
-								<select size=1 name="fdType" id="fdType" class="form-control">
+								<select name="fdType" id="fdType" class="form-select">
                                     <option value="AFD">ARRL Field Day</option>
                                     <option value="WFD">Winter Field Day</option>
                                 </select>
@@ -49,10 +53,10 @@ include("header.php");
 						</tr>
 						<tr>
 						<td>
-							<button type="submit" class="btn btn-primary btn-sm">Save Config</button>
+							<button type="submit" class="btn btn-primary">Save Config</button>
 						</td>
 						<td>
-							<button type="button" class="btn btn-danger btn-sm" onclick="clearBrowserConfig()">Clear Local Browser Config</button>
+							<button type="button" class="btn btn-outline-danger" onclick="clearBrowserConfig()">Clear Local Browser Config</button>
 						</td>
 						</tr>
 						</tbody>
@@ -61,36 +65,5 @@ include("header.php");
 		</div>
 	</div>
 </main>
-<script>
-document.addEventListener("DOMContentLoaded", function() {
-    loadConfig();
-});
-
-function loadConfig() {
-    fetch("api/config_general.json", { cache: "no-store" })
-        .then(function(response) {
-            if (!response.ok) {
-                throw new Error("Failed to load config: " + response.status);
-            }
-            return response.json();
-        })
-        .then(function(config) {
-            if (config.stationCall !== undefined) {
-                document.getElementById("stationCall").value = config.stationCall;
-            }
-            if (config.fdType !== undefined) {
-                document.getElementById("fdType").value = config.fdType;
-            }
-            if (config.multiOp !== undefined) {
-                // Handle both boolean true/false and string "true"/"false"
-                var isChecked = (config.multiOp === true || config.multiOp === "true");
-                document.getElementById("multiOp").checked = isChecked;
-            }
-        })
-        .catch(function(error) {
-            console.error("Error loading config:", error);
-        });
-}
-</script>
 
 <?php include("footer.php"); ?>

@@ -4,3 +4,4 @@ css/bootstrap.* - MIT License @ https://getbootstrap.com
 js/bootstrap.* - MIT License @ https://getbootstrap.com
 js/jquery* - MIT License @ https://jquery.com
 js/typeahead.jquery.js - MIT License @ https://github.com/twitter/typeahead.js
+fonts/IBMPlex* - SIL Open Font License 1.1 @ https://github.com/IBM/plex (see fonts/IBM-Plex-OFL-LICENSE.txt)

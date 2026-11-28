@@ -16,7 +16,7 @@ $ff_additional_scripts = <<<EOT
 EOT;
 include("header.php");
 ?>
-<main>
+<main class="ff-map-main">
   <iframe id="map-frame" src="map-contents.html" style="width: 100%; border: 0; display: block;"></iframe>
   <script>
     (function() {

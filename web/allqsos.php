@@ -21,12 +21,13 @@ EOT;
 include("header.php");
 ?>
 <main>
-	<div class="container-md mt-5 shadow rounded-3">
+	<div class="container-md ff-panel p-0">
 		<div class="row justify-content-center">
 			<div class="col table-responsive-md">
 				<!-- Bootstrap Tables -->
-				<table id="table" class="table"
+				<table id="table" class="table table-hover ff-log-table"
 					data-toggle="table"
+					data-classes="table table-hover ff-log-table"
 					data-pagination="true"
 					data-search="true"
 					data-search-highlight="true"
@@ -34,7 +35,7 @@ include("header.php");
 					data-show-search-button="true"
 					data-show-search-clear-button="true"
 					data-url="api/allqsos.php"
-					class="table table-sm asl-users-table">
+					>
 					<thead>
 					<tr>
 						<th data-field="date">Date/Time</th>
