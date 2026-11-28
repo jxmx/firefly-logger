@@ -35,13 +35,13 @@ try{
 			print "</tr>\n";
 		}
 	} else {
-		print "<tr><td colspan=\"7\">No QSOs! Welcome to Field Day! Get Going!</td></tr>";
+		print "<tr><td colspan=\"8\">No QSOs! Welcome to Field Day! Get Going!</td></tr>";
 	}
 } catch (Exception $e){
 	if( $db->pdo()->inTransaction() ){
 		$db->pdo()->rollBack();
 	}
-	printf("<tr><td colspan=\"7\">%s</td></tr>",
+	printf("<tr><td colspan=\"8\">%s</td></tr>",
 		$e->getMessage());
 }
 exit;

@@ -212,6 +212,7 @@ h1, h2, h3, h4, h5, h6 { font-weight: 600; line-height: 1.2; }
 .ff-stationset-field { display: flex; flex-direction: column; min-width: 0; }
 .ff-stationset-field .form-control { width: 7.5rem; }
 .ff-stationset-field .form-select { width: 7rem; }
+.ff-stationset-field #mode { width: auto; min-width: 7rem; } /* show full mode names */
 
 .ff-stationset-label {
 	font-size: var(--pw-size-xs);
@@ -273,6 +274,8 @@ h1, h2, h3, h4, h5, h6 { font-weight: 600; line-height: 1.2; }
 	vertical-align: middle;
 }
 .ff-log-table tbody td .btn { font-family: var(--pw-font); }
+/* single-cell rows (empty log, errors) are prose, not data */
+.ff-log-table tbody td[colspan] { font-family: var(--pw-font); color: var(--pw-muted); }
 
 /* bootstrap-table toolbar */
 .bootstrap-table .fixed-table-toolbar { padding: var(--pw-space-3) var(--pw-space-4) 0; }
@@ -288,26 +291,48 @@ h1, h2, h3, h4, h5, h6 { font-weight: 600; line-height: 1.2; }
 #logclock, #call, #opclass, #section {
 	font-family: var(--pw-mono);
 	font-size: var(--pw-size-lg);
+	height: 2.625rem;
+}
+@media (pointer: coarse) {
+	#logclock, #call, #opclass, #section { height: 44px; }
 }
 /* Size the timestamp to exactly fit "YYYY-MM-DD HH:MM:SS" (19 mono chars). */
 #logclock { font-size: var(--pw-size-base); padding-inline: .6rem; }
 @media (min-width: 768px) {
 	#logclock { width: calc(19ch + 1.2rem + 2px); }
 }
+/* The clock is auto-filled; a validation glyph would cover the seconds. */
+#logclock.is-valid, #logclock.is-invalid { background-image: none; }
 @media (min-width: 768px) and (max-width: 991.98px) {
 	#logclock { font-size: var(--pw-size-sm); }
 }
 
 #section { text-transform: uppercase; }
 
-/* Section type-ahead hint drawn over the #section input */
+/* Section type-ahead: the hint sits BEHIND a transparent #section input,
+   so typed characters show in full text color and only the completion
+   shows in muted color. The hint layer also paints the input background,
+   sized to the input only (validation messages follow inside the wrapper). */
+#arrl-sections { --ff-section-h: 2.625rem; }
+@media (pointer: coarse) { #arrl-sections { --ff-section-h: 44px; } }
+#arrl-sections #section {
+	position: relative;
+	z-index: 1;
+	background-color: transparent;
+}
 .hint-overlay {
 	position: absolute;
-	inset: 0;
+	z-index: 0;
+	top: 0;
+	left: 0;
+	right: 0;
+	height: var(--ff-section-h);
 	display: flex;
 	align-items: center;
 	pointer-events: none;
 	padding: 0 calc(.75rem + 1px); /* match .form-control padding + border */
+	background: var(--pw-inset);
+	border-radius: var(--pw-radius);
 	color: var(--pw-muted);
 	font-family: var(--pw-mono);
 	font-size: var(--pw-size-lg);
@@ -316,7 +341,7 @@ h1, h2, h3, h4, h5, h6 { font-weight: 600; line-height: 1.2; }
 }
 
 /* ── Status messages / alerts ────────────────────────────────────────── */
-#statusarea { min-height: 3rem; padding-block: .5rem; }
+#statusarea { min-height: 3rem; padding-block: .5rem; width: auto; flex: 1 1 auto; } /* fill the row inside its margins */
 
 .alert {
 	border: 0;
