@@ -1,3 +1,12 @@
 *.swp
 *.code-workspace
 **/__pycache__/**
+# Debian package build output
+debian/firefly-logger/
+debian/.debhelper/
+debian/files
+debian/debhelper-build-stamp
+debian/*.substvars
+debian/*.debhelper
+debian/*.debhelper.log
+debian/changelog.save

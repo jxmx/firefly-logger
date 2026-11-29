@@ -1,12 +1,13 @@
 #
 # Build variables
 #
-RELVER = 26.2
+RELVER = 26.3
 DEBVER = 1
-ifndef ${RELPLAT}
-RELPLAT = deb$(shell lsb_release -rs 2> /dev/null)
-endif
+RELPLAT ?= deb$(shell lsb_release -rs 2> /dev/null)
+CLVER := $(shell dpkg-parsechangelog -S Version 2> /dev/null)
 PKGNAME = firefly-logger
+
+.PHONY: default install verset deb debchange debprep debclean podman-deb
 
 BUILDABLES = \
 	bin \
@@ -28,7 +29,7 @@ ROOT_FILES = LICENSE README.md SECURITY.md CHANGELOG.txt load.sql
 ROOT_INSTALLABLES = $(patsubst %, $(DESTDIR)$(docdir)/%, $(ROOT_FILES))
 
 default:
-	@echo This does nothing because of dpkg-buildpkg - use 'make install'
+	@echo This does nothing because of dpkg-buildpkg - use 'make install', 'make deb' or 'make podman-deb'
 
 install: $(ROOT_INSTALLABLES)
 	@echo DESTDIR=$(DESTDIR)
@@ -40,11 +41,26 @@ $(DESTDIR)$(docdir)/%: %
 verset:
 	perl -pi -e 's/\@\@HEAD-DEVELOP\@\@/$(RELVER)/g' `grep -rl @@HEAD-DEVELOP@@ src/ web/`
 
-deb:	debclean debprep
+# Builds the binary package in the current environment (the builder image
+# runs this). debian/changelog must already have a $(RELVER)-$(DEBVER) entry;
+# an autobuild entry for this platform is added for the build and then
+# removed, whether or not the build succeeds.
+deb:	debclean
+	@if [ "$(CLVER)" != "$(RELVER)-$(DEBVER)" ]; then \
+		echo "debian/changelog is at $(CLVER), Makefile says $(RELVER)-$(DEBVER)."; \
+		echo "Add an entry with: make debchange"; \
+		exit 1; \
+	fi
+	-find . -type d -name __pycache__ -exec rm -rf {} +
+	cp debian/changelog debian/changelog.save
 	debchange --distribution stable --package $(PKGNAME) \
-		--newversion $(RELVER)-$(DEBVER).$(RELPLAT) "Autobuild of $(RELVER)-$(DEBVER) for $(RELPLAT)"
-	debuild
-	git checkout debian/changelog
+		--newversion $(RELVER)-$(DEBVER).$(RELPLAT) \
+		"Autobuild of $(RELVER)-$(DEBVER) for $(RELPLAT)"
+	dpkg-buildpackage -b --no-sign; rc=$$?; mv debian/changelog.save debian/changelog; exit $$rc
+
+# Build the package locally in the builder image with Podman (no publishing).
+podman-deb:
+	./builder/localbuild.sh
 
 debchange:
 	debchange -v $(RELVER)-$(DEBVER)
@@ -68,5 +84,4 @@ debclean:
 	rm -rf debian/.debhelper/
 	rm -f debian/debhelper-build-stamp
 	rm -f debian/*.substvars debian/*.debhelper
-	rm -rf debian/$(PKGNAME)/ debian/.debhelper/
-	rm -f debian/debhelper-build-stamp debian/files debian/mfamily-scripts.substvars
+	rm -f debian/*.debhelper.log

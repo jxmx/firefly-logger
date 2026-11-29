@@ -28,3 +28,15 @@ Home Page: https://packetwarriors/firefly-logger
 
 Documentation: https://www.packetwarriors.com/firefly-logger/
 
+
+# Building the Debian Package with Podman
+Builds the package in a clean Debian container (no publishing):
+
+    sudo apt install podman
+    make podman-deb
+
+The package is written to `../_debs/` as
+`firefly-logger_<RELVER>-<DEBVER>.deb<NN>_all.deb`. RELVER and DEBVER come
+from the `Makefile`, and the top entry of `debian/changelog` must match them
+(`make debchange` adds one). `builder/localbuild.sh` takes options for the
+Debian release (`-o`, default `trixie`) and container engine (`-e`).
